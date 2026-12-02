@@ -1,0 +1,1 @@
+import deleteUser from "./test.cjs";
