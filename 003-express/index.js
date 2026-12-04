@@ -4,6 +4,9 @@ import chalk from 'chalk'
 const app = express ();
 
 
+//middleware
+app.use(express.json()) // this is an express inbult method for reading data
+
 //mock database of products
 
 const products = [
@@ -48,7 +51,61 @@ if(fillteredProducts.length === 0){
 }
 res.json(fillteredProducts)
 })
+// CRUD
+/**
+ * C => CREATE
+ * R => READ(FECTING)
+ * U => UPDATE
+ * D => DELETE
+ */
+// post end =>add a product to json
+app.post("/add-product", (req, res) =>{
+    //product name,price  , category 
+  
+    const {product_name, price ,category} = req.body
+ // input validation
+ if(!product_name || !price || !category)
+    return res.status(400).json({error: "All field are required"})
+   const newProduct = {
+    id: products.length + 1,
+    product_name,
+    price,
+    category
+}
+    console.log(newProduct);
+        products.push(newProduct)
+    
 
+    res.status(201).json(products)
+   
+
+
+})
+
+
+//update endpointv => to update a product
+app.put("/products/:id", (req, res) => {
+    const{ id } = req.params
+    const product = products.find((p) => p.id === Number(id))
+    const { product_name } = req.body
+
+    product.product_name = product_name;
+
+    res.json(products)
+    })
+    // delete endpoint
+    app.delete("/delete/:id", (req, res) => {
+        const { id } = req.params
+        const product = products.findIndex((p) => p.id === Number (id))
+
+    const deleteProduct = products.slice(productIndex, 1)
+
+    res.status(200).json({"message:": "product deleted successfully"})
+ 
+})
+
+// 
 app.listen(3001, () => {
     console.log(chalk.green('server is running on http://localhost:3001'))
 })
+
