@@ -21,9 +21,51 @@ export const getUserProfile = (req, res) =>{
 //get user by role
 export const getUsersByRole = (req, res) => {
     const { role } = req.params;
-    const usersByRole = users.filter((p) => p.role === role)
+    const usersByRole = users.filter((u) => u.role === role)
     return res.json(usersByRole)
 }
 //add new user
+export const addUser = (req, res) =>{
+    const {fullname, email, role, is_active} = req.body;
+    if(!fullname || !email || !role || !is_active){
+        return res.status(400).json({error: "all the fields are required!!"})
+    }
 
+    const newUser = {
+        id: users.length + 1,
+        fullname,
+        role,
+        is_active
+
+    }
+
+    user.push(newUser);
+
+    return res.status(201).json({
+        message: "user was added successfully"
+    })
+}
 // update a user
+export const updateUser = (req, res) => {
+    const { id } = req.params
+    const { newfullname, newemail, newrole,  is_active} = req.body
+    const user = users.find((u) => u.id === Number(id))
+
+    if(newfullname) {
+        user.fullname = newfullname
+    
+    }
+    if(newemail){
+        user.email = newemail
+    }
+    if( newrole) {
+        userRole = newrole
+    }
+
+    if(is_active){
+        user.is_active = is_active
+    }
+
+    return res.json(users)
+
+}
