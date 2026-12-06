@@ -1,5 +1,6 @@
 import database from '../../Db/database.js'
 
+
 console.log(database.products)
 
 const products = database.products

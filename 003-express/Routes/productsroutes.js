@@ -10,7 +10,7 @@ import {
 
     const route = express.Router();
 
-    route.get("/all.products", getAllProducts)
+    route.get("/all-products", getAllProducts)
     route.get("/:id", getOneProduct)
     route.get("/", filterProductsByCategory)
     route.post("/add", addProducts);
@@ -19,3 +19,4 @@ import {
 
     export default route;
 
+   
