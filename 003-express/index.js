@@ -5,6 +5,8 @@ import productRoutes from "./Routes/productsroutes.js";
 import database from "../Db/database.json" with { type: "json" };
 import userRoutes from "./Routes/user.routes.js"
 
+import categoryRoutes from "./Routes/category.routes.js";
+
 console.log(database);
 
 const app = express();
@@ -17,6 +19,7 @@ app.use("/products", productRoutes);
 
 app.use("/users", userRoutes)
 
+app.use("/categories", categoryRoutes);
 // Health check
 app.get("/health", (req, res) => {
     res.json({ status: "okay" });
